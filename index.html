@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeSpace - Daşınmaz Əmlak</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Home<span>Space</span></div>
+
+        <nav>
+            <a href="#home">Ana səhifə</a>
+            <a href="#properties">Əmlaklar</a>
+            <a href="#about">Haqqımızda</a>
+            <a href="#contact">Əlaqə</a>
+        </nav>
+
+        <button class="add-btn" onclick="showAddForm()">
+            + Elan yerləşdir
+        </button>
+    </header>
+
+    <!-- ANA SƏHİFƏ -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="subtitle">XƏYALINIZDAKI EVƏ BİR ADDIM YAXIN</p>
+
+            <h1>Arzuladığınız evi<br>
+                <span>bizimlə tapın.</span>
+            </h1>
+
+            <p class="hero-text">
+                Satılıq və kirayə daşınmaz əmlak elanlarını
+                kəşf edin. Sizin üçün ən uyğun evi tapmaq
+                artıq daha asandır.
+            </p>
+
+            <a href="#properties" class="hero-btn">
+                Əmlaklara bax →
+            </a>
+        </div>
+    </section>
+
+    <!-- AXTARIŞ -->
+    <section class="search-section">
+        <div class="search-box">
+
+            <div class="search-item">
+                <label>Əməliyyat növü</label>
+                <select id="operation">
+                    <option value="all">Hamısı</option>
+                    <option value="sale">Satış</option>
+                    <option value="rent">Kirayə</option>
+                </select>
+            </div>
+
+            <div class="search-item">
+                <label>Şəhər</label>
+                <select id="city">
+                    <option value="all">Bütün şəhərlər</option>
+                    <option value="Bakı">Bakı</option>
+                    <option value="Sumqayıt">Sumqayıt</option>
+                    <option value="Gəncə">Gəncə</option>
+                </select>
+            </div>
+
+            <div class="search-item">
+                <label>Əmlak növü</label>
+                <select id="type">
+                    <option value="all">Hamısı</option>
+                    <option value="Mənzil">Mənzil</option>
+                    <option value="Villa">Villa</option>
+                    <option value="Həyət evi">Həyət evi</option>
+                </select>
+            </div>
+
+            <button id="searchBtn">Axtar</button>
+        </div>
+    </section>
+
+    <!-- ƏMLAK ELANLARI -->
+    <section class="properties" id="properties">
+
+        <div class="section-heading">
+            <div>
+                <p class="subtitle">SİZİN ÜÇÜN SEÇDİKLƏRİMİZ</p>
+                <h2>Populyar əmlaklar</h2>
+            </div>
+
+            <p>Ən son daşınmaz əmlak elanları</p>
+        </div>
+
+        <div class="property-grid" id="propertyList"></div>
+
+        <p id="noResults" class="no-results" hidden>
+            Axtarışınıza uyğun əmlak tapılmadı.
+        </p>
+
+    </section>
+
+    <!-- HAQQIMIZDA -->
+    <section class="about" id="about">
+        <div>
+            <p class="subtitle">HOMESPACE HAQQINDA</p>
+            <h2>Yeni evinizə gedən yol burada başlayır.</h2>
+        </div>
+
+        <p>
+            HomeSpace daşınmaz əmlak alqı-satqısı və kirayəsi
+            üçün yaradılmış müasir veb-platformadır.
+            Platformamız istifadəçilərə müxtəlif əmlak
+            elanlarını araşdırmaq, müqayisə etmək və
+            uyğun seçim etmək imkanı yaradır.
+        </p>
+    </section>
+
+    <!-- ELAN YERLƏŞDİRMƏ ÇAĞIRIŞI -->
+    <section class="add-property">
+        <h2>Əmlakınızı satışa və ya kirayəyə verin</h2>
+        <p>Elanınızı yerləşdirin və potensial alıcılara çatın.</p>
+
+        <button onclick="showAddForm()">
+            Elan yerləşdir
+        </button>
+    </section>
+
+    <!-- ƏLAQƏ -->
+    <section class="contact" id="contact">
+        <p class="subtitle">BİZİMLƏ ƏLAQƏ</p>
+        <h2>Suallarınız var?</h2>
+        <p class="contact-intro">
+            Bizə mesaj göndərin. Sizə kömək etməyə hazırıq.
+        </p>
+
+        <form id="contactForm" class="contact-form">
+            <input type="text" id="contactName"
+                   placeholder="Adınız" required>
+
+            <input type="email" id="contactEmail"
+                   placeholder="E-poçt ünvanınız" required>
+
+            <input type="text" id="contactSubject"
+                   placeholder="Mövzu" required>
+
+            <textarea id="contactMessage"
+                      placeholder="Mesajınızı yazın..."
+                      rows="5" required></textarea>
+
+            <button type="submit">Mesajı göndər</button>
+        </form>
+
+        <div class="contact-info">
+            <p>Email: info@homespace.az</p>
+            <p>Telefon: +994 50 000 00 00</p>
+        </div>
+    </section>
+
+    <!-- ELAN ƏLAVƏ ETMƏ PƏNCƏRƏSİ -->
+    <div class="modal" id="propertyModal">
+        <div class="modal-content">
+            <button class="close-modal"
+                    onclick="closeAddForm()">×</button>
+
+            <h2>Yeni elan yerləşdir</h2>
+            <p>Əmlak haqqında məlumatları daxil edin.</p>
+
+            <form id="propertyForm">
+
+                <input type="text" id="title"
+                       placeholder="Elanın adı" required>
+
+                <select id="newOperation" required>
+                    <option value="sale">Satılır</option>
+                    <option value="rent">Kirayə verilir</option>
+                </select>
+
+                <select id="newCity" required>
+                    <option value="Bakı">Bakı</option>
+                    <option value="Sumqayıt">Sumqayıt</option>
+                    <option value="Gəncə">Gəncə</option>
+                </select>
+
+                <select id="newType" required>
+                    <option value="Mənzil">Mənzil</option>
+                    <option value="Villa">Villa</option>
+                    <option value="Həyət evi">Həyət evi</option>
+                </select>
+
+                <input type="number" id="newPrice"
+                       placeholder="Qiymət (AZN)" min="1" required>
+
+                <input type="number" id="newRooms"
+                       placeholder="Otaq sayı" min="1" required>
+
+                <input type="number" id="newArea"
+                       placeholder="Sahə (m²)" min="1" required>
+
+                <input type="text" id="newLocation"
+                       placeholder="Əmlakın ünvanı" required>
+
+                <input type="url" id="newImage"
+                       placeholder="Şəkil linki (vacib deyil)">
+
+                <textarea id="newDescription"
+                          placeholder="Əmlak haqqında ətraflı məlumat"
+                          rows="4" required></textarea>
+
+                <button type="submit">Elanı əlavə et</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ƏMLAK HAQQINDA ƏTRAFLI MƏLUMAT -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content detail-content">
+            <button class="close-modal"
+                    onclick="closeDetail()">×</button>
+
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="logo">Home<span>Space</span></div>
+        <p>© 2026 HomeSpace. Bütün hüquqlar qorunur.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
